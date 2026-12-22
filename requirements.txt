@@ -1,0 +1,14 @@
+# Tested with Python 3.10 on Linux, CUDA 13.0, 2x RTX 3090
+torch==2.14.1
+torchvision==0.29.2
+transformers==5.20.2
+accelerate==1.15.0
+huggingface-hub==2.8.0
+gradio==6.34.0
+numpy==2.2.6
+scipy==1.15.3
+pillow==12.3.0
+matplotlib==3.10.9
+pyyaml==6.0.5
+tqdm==4.70.2
+pytest==9.2.0

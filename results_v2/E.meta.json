@@ -1,0 +1,50 @@
+{
+  "config": "E",
+  "settings": {
+    "seed": 42,
+    "vlm": {
+      "backend": "qwen",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "dtype": "bfloat16",
+      "max_new_tokens": 256
+    },
+    "detection": {
+      "model": "IDEA-Research/grounding-dino-tiny",
+      "box_threshold": 0.35,
+      "text_threshold": 0.25,
+      "nms_iou": 0.5,
+      "max_box_area": 0.8,
+      "verify_with_vlm": true,
+      "candidate_query": "object"
+    },
+    "depth": {
+      "model": "depth-anything/Depth-Anything-V2-Small-hf",
+      "save_map": false
+    },
+    "crop": {
+      "padding": 10,
+      "min_side": 224
+    },
+    "agent": {
+      "max_iter": 5
+    },
+    "verifier": {
+      "rules": [
+        "count",
+        "missing_object",
+        "relation"
+      ]
+    },
+    "vocabulary_hint": "Use these words where they apply. Colors: gray, red, blue, green, brown, purple, cyan, yellow. Sizes: small, large. Materials: rubber (matte), metal (shiny). Shapes: cube, sphere, cylinder.",
+    "fixed_pipeline": {
+      "max_objects": 8,
+      "max_pairs": 6
+    }
+  },
+  "test_set_sha256": "38df9e96955c1623a5df92e09d883ae248f5bceb857f18e656ae57ba63c5ca0e",
+  "versions": {
+    "python": "3.10.12",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.2"
+  }
+}

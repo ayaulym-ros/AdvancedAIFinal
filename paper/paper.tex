@@ -1,0 +1,459 @@
+\documentclass[conference]{IEEEtran}
+% Compile with pdflatex (e.g. on Overleaf): pdflatex paper && pdflatex paper
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{url}
+
+% Placeholders that only you can fill in are printed in red.
+\newcommand{\tbd}[1]{\textcolor{red}{\textbf{[TBD: #1]}}}
+
+\begin{document}
+
+\title{Closing the Loop: Tool-Grounded Self-Verification\\for Autonomous Visual Reasoning Agents}
+
+\author{\IEEEauthorblockN{\tbd{Your Name}}
+\IEEEauthorblockA{\tbd{Department, University}\\
+\tbd{email}}}
+
+\maketitle
+
+\begin{abstract}
+Vision-language models (VLMs) answer visual questions in a single forward pass and remain unreliable on spatial relations, counting and questions with false premises. Tool-augmented systems improve perception by calling computer vision (CV) models, but they usually execute a fixed plan, and self-correction is known to help mainly when the feedback comes from outside the model. We combine these ideas in an autonomous visual reasoning agent. A VLM planner selects CV tools one step at a time (detection, counting, monocular depth, cropping and spatial analysis), stores the observations in a structured working memory, and submits each draft answer to a verifier that checks it against the tool evidence and can return it for revision. We compare five configurations that share the same backbone (Qwen2.5-VL-7B): a standalone VLM, a fixed tool pipeline, the agent without verification, the full agent, and the agent without memory. They are evaluated on CLEVR questions from five reasoning categories, including generated false-premise questions. The standalone VLM was the most accurate configuration. The tools helped mainly on false-premise questions, while an off-the-shelf detector that largely ignored attribute words made counting worse. Verification corrected about as many answers as it broke, because its rule-based checks rarely applied and the VLM's self-check did most of the work. Choosing tools dynamically outperformed the fixed pipeline with far fewer tool calls. In a second run, in which the VLM confirms every detected box, the agents became reliable on questions about absent objects and hallucinated much less, but their overall accuracy did not change, and no configuration significantly outperformed the standalone model.
+\end{abstract}
+
+\begin{IEEEkeywords}
+agentic AI, visual question answering, vision-language models, tool use, self-verification, hallucination
+\end{IEEEkeywords}
+
+% ======================================================================================
+\section{Introduction}
+
+Vision-language models have become the standard approach to visual question answering. A single model reads the image and the question and produces the answer in one pass, which makes these systems simple to use and surprisingly capable on everyday images. The same design, however, keeps perception implicit. The model never states which objects it found, how many there are or where they are, so when an answer is wrong there is no intermediate result to inspect. Typical failures concern exactly the steps that a person would carry out explicitly: judging which of two objects is further left or closer to the camera, counting objects of a given kind, and noticing that an object mentioned in the question is not in the image at all. In the last case, models often describe the missing object anyway, a failure known as hallucination.
+
+Computer vision offers specialized models for each of these steps. Object detectors return boxes that can be counted, depth estimators return distances that can be compared, and the geometry of two boxes answers questions about their relative position. A natural idea is to let the language model use such models as tools, in the way a person might measure before answering. This raises practical questions: which tool to call for a given question, how to combine the results of several calls, and what to do when a tool is wrong.
+
+A second idea is to let the system check its own answers before giving them. For language models, revising an answer without any new information has proved unreliable, while checking it against external evidence is more promising. In a visual task, the outputs of the perception tools could provide that evidence: an answer that claims two red cubes can be compared with what the detector actually found.
+
+This paper brings these two ideas together. We ask: \emph{to what extent do dynamic tool use, autonomous planning and tool-grounded self-verification improve the accuracy and reliability of visual reasoning compared with a conventional VLM?} Our contributions are:
+\begin{enumerate}
+\item \textbf{Architecture.} A visual reasoning agent in which a VLM planner chains CV tools step by step through a structured working memory. A verifier checks each draft answer against the tool evidence with rule-based consistency checks. When a check fails, the verifier records the contradiction and returns control to the planner, which can gather further evidence instead of only rewriting its answer.
+\item \textbf{Controlled comparison.} Five configurations on the same backbone and test set isolate the effects of tools, dynamic planning, memory and verification. Because extra computation can itself improve results, we report accuracy together with tool calls, VLM calls and latency.
+\item \textbf{Measuring correction in both directions.} Besides the error recovery rate, we report the \emph{harmful revision rate}: the share of initially correct answers that verification turns wrong. This tests directly whether the trade-off known from text-based self-correction carries over to visual reasoning.
+\end{enumerate}
+
+% ======================================================================================
+% Section II is the literature review of the draft; only the "Implication for this work" labels were removed.
+\section{Related Work}
+
+\subsection{Limits of VLM perceptual reasoning}
+
+Kamath et al.~\cite{kamath2023} built three benchmarks (What'sUp, COCO-spatial and GQA-spatial) that isolate basic spatial relations, keeping the objects fixed and changing only their arrangement. All 18 evaluated models performed far below human level. The authors traced part of the problem to the training data: spatial prepositions occur in fewer than 0.2\% of the image-caption training data they examined, and fine-tuning on spatial data or up-weighting preposition-containing captions did not close the gap. SpatialVLM~\cite{spatialvlm} reached a similar diagnosis, attributing weak spatial reasoning to missing 3D knowledge in training data. It generated 2 billion spatial VQA examples from 10 million real images, using open-vocabulary detection, metric depth estimation and segmentation, and trained a VLM on them. This raised binary spatial-predicate accuracy to 75.2\%, compared with 68.0\% for GPT-4V and 71.3\% for LLaVA-1.5.
+
+Both studies suggest that spatial understanding is hard to obtain from standard VLM training. SpatialVLM's own data pipeline also shows that detection and depth models already contain the needed spatial information. Our approach calls those same perception models \emph{at inference time} and computes relations geometrically, which requires no retraining. Note that both studies evaluated models that predate our backbone; whether Qwen2.5-VL shares these weaknesses is itself measured by our Experiment A.
+
+\subsection{Structured and modular visual reasoning}
+
+NS-VQA~\cite{nsvqa} separates perception from reasoning. A Mask R-CNN-based scene parser recovers a structured table of objects (shape, size, material, color, 3D position), a sequence-to-sequence model converts the question into a program, and a symbolic executor runs the program on the table. Trained with only 270 annotated programs, it reached 99.8\% on CLEVR, and every reasoning step is transparent. Its scene parser and question parser, however, are trained on CLEVR, so the system is tied to that domain. VisProg~\cite{visprog} removes task-specific training: GPT-3 generates a Python-like program from in-context examples, and each line calls an off-the-shelf module (e.g., OWL-ViT, CLIP, ViLT) or a Python routine. VisProg improved GQA accuracy by 2.7 points over its ViLT VQA module (50.5\% vs.\ 47.8\%) and reached 62.4\% zero-shot on NLVRv2. Its error analysis, based on visual rationales, found that incorrect programs were the leading error source on GQA (16\% of samples), and that errors in its perception modules dominated other tasks.
+
+Our working memory plays the role of NS-VQA's structured scene table, but it is filled zero-shot by pretrained tools. From VisProg we keep the idea of composing pretrained modules without training. We change its control flow: instead of fixing a whole program in advance, the planner decides one step at a time, and a verifier checks the outcome. This targets VisProg's two main error sources: wrong programs and silent module errors.
+
+\subsection{Tool use by language models}
+
+Toolformer~\cite{toolformer} teaches a 6.7B-parameter language model, in a self-supervised way, when to call APIs (calculator, question answering, search, translation, calendar). It keeps only those calls that reduce the loss on future tokens. The resulting model often matches much larger models on downstream tasks. Its authors name three limitations: tools cannot be \emph{chained}, so the output of one tool cannot become the input of another; tools cannot be used \emph{interactively}; and the cost of a tool call is not taken into account when deciding whether to call it.
+
+Visual reasoning needs chaining, for example detect $\rightarrow$ select a box $\rightarrow$ estimate its depth $\rightarrow$ compare. Our planner chains tools through the memory, reacts to each observation, and is evaluated on its computational cost. Unlike Toolformer, our tool use is prompted, not learned. This keeps the backbone identical in all configurations, which a fair comparison requires.
+
+\subsection{Self-correction and verification}
+
+Huang et al.~\cite{huang2024} examine \emph{intrinsic} self-correction, in which a model revises its own answer without external feedback. Across reasoning benchmarks, accuracy dropped after self-correction for every model tested. Llama-2, for instance, fell from 62.0\% to 36.5\% on GSM8K after two rounds. When GPT-3.5 changed its answer, it more often turned a correct answer into an incorrect one than the reverse. The authors also show that some earlier reported gains came from oracle labels deciding when to stop correcting. They argue that self-correction should be compared with baselines of equal inference cost, and with an equally informative initial prompt.
+
+CRITIC~\cite{critic} shows the other side: when an LLM verifies its draft with external tools (search engines, code interpreters, toxicity scorers) and then revises it, results improve. With ChatGPT it gained 7.7 F1 across three question-answering tasks and 7.0\% on three math tasks, and it reduced toxicity probability by 79.2\%. Without the tool feedback, correction was ``limited and unstable''. CRITIC is evaluated only on text tasks, and its latency grows linearly with the number of correction rounds. Woodpecker~\cite{woodpecker} brings tool-based correction to vision. It extracts the concepts in a model's response, asks questions about them, and answers those questions with Grounding DINO (existence and counts) and BLIP-2 (attributes), then has GPT-3.5 rewrite the response. On POPE it improved MiniGPT-4 and mPLUG-Owl by 30.66\% and 24.33\% in accuracy. Gains on \emph{position} questions were small, which the authors attribute to BLIP-2's weak spatial reasoning and to the LLM's difficulty in deriving relations from bounding boxes.
+
+These three papers shape our verifier. (i) Following~\cite{huang2024}, the verifier never uses ground-truth labels. Its main signal is consistency with tool outputs, not the VLM's own judgment, and we track correct$\rightarrow$incorrect revisions explicitly. (ii) Following~\cite{critic}, we use a verify-then-correct loop with a small iteration budget. (iii) Unlike Woodpecker, our verifier sits \emph{inside} the reasoning loop, so a failed check can trigger new tool calls. Spatial relations are computed geometrically from boxes and depth, which addresses the position weakness Woodpecker reports.
+
+\begin{table}[t]
+\centering
+\caption{Positioning of this work against the reviewed literature.}
+\label{tab:positioning}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Work & Vision & \shortstack{No task\\training} & \shortstack{Tool\\chaining} & \shortstack{Step-wise\\planning} & \shortstack{External\\verification} & \shortstack{Verif.\\in loop} \\
+\midrule
+NS-VQA~\cite{nsvqa} & \checkmark & -- & \checkmark & -- & -- & -- \\
+VisProg~\cite{visprog} & \checkmark & \checkmark & \checkmark & -- & -- & -- \\
+Toolformer~\cite{toolformer} & -- & -- & -- & -- & -- & -- \\
+SpatialVLM~\cite{spatialvlm} & \checkmark & -- & -- & -- & -- & -- \\
+Huang et al.~\cite{huang2024} & -- & \checkmark & -- & -- & -- & \checkmark \\
+CRITIC~\cite{critic} & -- & \checkmark & \checkmark & -- & \checkmark & \checkmark \\
+Woodpecker~\cite{woodpecker} & \checkmark & \checkmark & \checkmark & -- & \checkmark & -- \\
+\textbf{Ours} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Other related work}
+
+ViperGPT~\cite{vipergpt} also composes vision modules through generated code, again without a verification loop. ReAct~\cite{react} interleaves reasoning traces with actions, the format our planner follows. Object hallucination in VLMs was formalized in~\cite{rohrbach2018,pope}. Our false-premise questions follow POPE's probing of absent objects, in a harder form: they presuppose that the object exists.
+
+\subsection{Research gap and hypotheses}
+
+Table~\ref{tab:positioning} summarizes the gap. Visual reasoning systems without task training either execute open-loop (VisProg) or correct only after the fact with a fixed pipeline (Woodpecker). Correction grounded in tools has been shown to work, but only on text (CRITIC), and intrinsic correction is known to be unreliable (Huang et al.). It has not been measured whether \emph{verification grounded in tool evidence, inside a step-wise planning loop}, improves visual reasoning, or how many correct answers it breaks along the way. We test the following hypotheses:
+\begin{itemize}
+\item \textbf{H1 (tools).} Dynamic tool use improves accuracy over a standalone VLM, most of all on spatial, depth and counting questions~\cite{kamath2023,spatialvlm}.
+\item \textbf{H2 (verification).} Tool-grounded verification lowers the hallucination rate on false-premise questions~\cite{woodpecker}, and it produces more incorrect$\rightarrow$correct than correct$\rightarrow$incorrect revisions, unlike intrinsic self-correction~\cite{huang2024,critic}.
+\item \textbf{H4 (efficiency).} Selecting tools dynamically uses fewer tool calls than a fixed pipeline at equal or better accuracy.
+\item \textbf{Secondary (memory).} Keeping the full memory, rather than only the latest observation, improves multi-step spatial and depth questions.
+\end{itemize}
+
+% ======================================================================================
+\section{Proposed Method}
+
+\subsection{Overview}
+
+Given an image $I$ and a question $q$, the agent runs a loop of at most $T_{\max}$ iterations (Fig.~\ref{fig:architecture}). At step $t$ the planner $\pi$, a VLM, receives $I$, $q$, a description of each tool, and a text serialization of the memory $M_t$. It returns one structured JSON action, $a_t = \pi(I, q, M_t)$, which is either a tool call or a draft answer:
+\begin{equation}
+a_t \in \{\textsc{CallTool}(\tau, \theta)\} \cup \{\textsc{Answer}(\hat{y}, E)\},
+\end{equation}
+where $\tau$ is a tool name, $\theta$ its arguments, $\hat{y}$ the answer, and $E$ the memory entries cited as evidence. Each tool output $o_t$ is appended to memory, $M_{t+1} = M_t \cup \{(\tau, \theta, o_t)\}$. The next action therefore depends on every earlier observation, so different questions follow different tool sequences, in contrast to programs fixed in advance~\cite{visprog} and to tool calls made independently of each other~\cite{toolformer}.
+
+The planner prompt lists the tools (generated from the tool registry, so that the prompt and the implementation cannot diverge), the memory, the number of steps left, and the answer-format rules. It asks the planner to collect tool evidence before answering and gives short advice on which tool fits which kind of question (e.g., depth for front/behind). If a reply is not valid JSON, the planner is asked once more with the parse error; a second failure ends the loop. Arguments placed outside the \texttt{args} object, a frequent slip of the 7B model, are accepted. Decoding is greedy in every configuration.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2mm]},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  core/.style={box, fill=blue!70!black, text=white, font=\footnotesize\bfseries}]
+\node[box] (in) {Image +\\question};
+\node[core, right=6mm of in, minimum width=18mm] (plan) {Planner\\(VLM)};
+\node[box, right=7mm of plan] (tools) {CV tools: detect,\\count, depth,\\crop, spatial};
+\node[box, below=10mm of tools] (mem) {Working\\memory};
+\node[core, below=10mm of plan, minimum width=18mm] (ver) {Verifier};
+\node[box, below=10mm of in] (out) {Answer +\\evidence};
+\draw[->] (in) -- (plan);
+\draw[->] (plan) -- node[above]{call} (tools);
+\draw[->] (tools) -- node[right]{obs.} (mem);
+\draw[->] (mem) -- node[sloped, above]{context} (plan);
+\draw[->] (mem) -- node[above]{evid.} (ver);
+\draw[->] ([xshift=3mm]plan.south) -- node[right]{draft} ([xshift=3mm]ver.north);
+\draw[->, dashed, red] ([xshift=-3mm]ver.north) -- node[left]{fail} ([xshift=-3mm]plan.south);
+\draw[->] (ver) -- node[above]{pass} (out);
+\end{tikzpicture}
+\caption{Architecture of the proposed agent. The planner chooses one action per step: a tool call or a draft answer. Tool observations are stored in working memory. Each draft answer is checked by the verifier against the memory; on failure the contradiction is recorded and control returns to the planner, up to $T_{\max}$ iterations.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Perception tools}
+
+All tools are pretrained and used without fine-tuning, and each returns JSON:
+\begin{itemize}
+\item \texttt{detect(query)}: open-vocabulary detection with Grounding DINO~\cite{groundingdino} (tiny). Returns labeled boxes with confidence scores, after thresholding (box 0.35, text 0.25), removal of boxes that cover more than 80\% of the image, and non-maximum suppression (IoU 0.5).
+\item \texttt{count(query)}: the number of detections for a query.
+\item \texttt{depth(boxes)}: relative depth from Depth Anything V2~\cite{depthanything} (Small), the median depth inside each box. The map is rescaled per image to $[0,1]$, with \emph{higher values closer to the camera}, so values are comparable within an image only.
+\item \texttt{crop(box)}: a zoomed region, for closer inspection by the VLM. The box is padded by 10 pixels and enlarged so that its shorter side is at least 224 pixels; the crop is shown to the planner as an additional image in the next step.
+\item \texttt{spatial(a,b)}: left/right/above/below computed geometrically from the box centers.
+\end{itemize}
+Relations are computed rather than asked of the VLM. This targets the spatial weakness documented in~\cite{kamath2023}, and the position errors Woodpecker reports when an LLM has to infer relations from raw boxes~\cite{woodpecker}. Left/right in the image plane agrees with CLEVR's scene-graph relations for 99.4\% of the object pairs in the validation scenes. Calls with invalid arguments are not executed; the error message is returned to the planner as the observation, so that it can correct itself.
+
+\subsection{Working memory}
+
+The memory is a structured record of: the tool calls (name, arguments, output, runtime, ID); the detected objects (label, box, attributes, depth); the pairwise relations; the links between claims and the tool calls that support them; the contradictions; the verification outcomes; and the revisions. It acts as a zero-shot counterpart to NS-VQA's symbolic scene table~\cite{nsvqa}: the table is built only for the objects the question needs, by tools that were not trained on the target domain. Boxes returned by different calls are merged into one object when their IoU is at least 0.7, and depth values are attached to the matching object. The attributes of an object are the words of the query that found it; they are not measured independently.
+
+For configuration E, the planner's view of the memory is rebuilt from the most recent tool call only (and only the crop of that call is shown). A verifier objection is shown while it is the latest event. The verifier itself still reads the full memory in E, so that the ablation removes the planner's memory and nothing else.
+
+\subsection{Tool-grounded verification}
+
+A draft answer $(\hat{y}, E)$ is accepted only if it passes two checks:
+\begin{enumerate}
+\item \emph{Rule-based consistency with the tools.} A numeric answer must equal the corresponding \texttt{count} output. An answer about an attribute of an object requires that the object was detected; otherwise the only consistent answer is that no such object exists. A relational claim must agree with the \texttt{spatial} or \texttt{depth} outputs.
+\item \emph{VLM self-check.} The VLM is shown the evidence and asked, in JSON, whether the answer is supported, and if not, which tool to call.
+\end{enumerate}
+In the implementation, the rules are deliberately conservative and stay silent when they do not clearly apply. The count rule compares the answer with the most recent count whose query has the same content words as the question's object phrase; for counting questions with a restriction (``left of'', ``same color as'', ``other''), the count of the whole class is only an upper bound, and questions with ``or'' are not checked. The missing-object rule fires only when a detection for the object's description, or for a subset of it, returned nothing. The relation rule compares left/right and front/behind claims, found in the answer and in the planner's reasoning, with the measured boxes and depths, provided that each description matches exactly one object in memory; depth differences below 0.02 are treated as undecided. Only if no rule objects is the VLM self-check run; it is asked to state its reason before its verdict, and an unreadable verdict keeps the answer.
+
+Check (1) is intended as the main signal, because intrinsic self-assessment is unreliable~\cite{huang2024} while assessment grounded in tools is not~\cite{critic}. The verifier never sees ground-truth labels, which avoids the oracle-label confound identified in~\cite{huang2024}. When a check fails, the contradiction is written to memory and control returns to the planner. The planner can then call more tools, which a post-hoc corrector~\cite{woodpecker} cannot do. We log the first draft $\hat{y}^{(0)}$ and the final answer $\hat{y}$ separately, so that revisions can be measured in both directions.
+
+\subsection{Termination}
+
+A hard limit $T_{\max} = 5$ bounds the number of iterations, and failed verifications count toward the same budget. When the limit is reached, the planner is forced to answer from the current memory. CRITIC reports that even a single correction round brings significant benefits, while latency grows linearly with the number of rounds~\cite{critic}, so a small budget is a reasonable trade-off. Two further rules end the loop early, also with a forced answer: a tool call identical to one whose result the planner can already see is not executed (tools are deterministic), and the second such repetition ends the loop; and an answer that was already rejected, proposed again without any new tool call in between, ends the loop, since the verifier would see the same evidence again.
+
+% ======================================================================================
+\section{Experimental Setup}
+
+\subsection{Dataset}
+
+We sample questions from the CLEVR v1.0 validation set~\cite{clevr} with a fixed seed (42). Each question's category is derived from its functional program, with the first matching rule: \emph{counting} (the program ends in \texttt{count}), \emph{depth} (it contains \texttt{relate} with front/behind), \emph{spatial} (it contains \texttt{relate} with left/right only), and \emph{attribute} (it ends in \texttt{query\_*} and contains no \texttt{relate}). We sample 50 questions per category, with at most one question per image, so that the test items are independent, as the bootstrap and McNemar's test assume. To measure hallucination, we add 30 \emph{false-premise} questions generated from the scene graphs of further images. Each takes a real object, changes one of its attributes, and keeps the description only if no object in the scene matches it; the question asks for another attribute of this absent object (e.g., ``What color is the large metal cylinder?'' in a scene with a large rubber cylinder), and the ground truth is ``no such object''. These near misses are harder than descriptions unrelated to the scene. The test set has 230 questions on 230 distinct images. We choose CLEVR because its exact annotations allow a clean diagnosis, and because NS-VQA~\cite{nsvqa} gives a strong reference point for supervised accuracy on it. Our setting is different, since no component is trained on CLEVR.
+
+A separate development set of 50 questions (10 per category, seed 7) on images disjoint from the test set was used for all prompt development and debugging. No prompt or threshold was chosen by looking at test-set results.
+
+\subsection{Configurations}
+
+All configurations use the same VLM (Qwen2.5-VL-7B-Instruct~\cite{qwen25vl}), greedy decoding, the same answer-format instructions and the same tool implementations. Using the same instructions everywhere addresses the prompt-fairness concern raised in~\cite{huang2024}. The answer rules ask for ``yes''/``no'', a number in digits, or one or two words, and for ``no such object'' when the question refers to an object that is not in the image; they also list CLEVR's attribute vocabulary, so that we measure reasoning rather than word choice (``rubber'' vs.\ ``plastic''). Configurations B--E additionally see one sentence warning that tool results can be wrong.
+\begin{itemize}
+\item \textbf{A, Standalone VLM:} a single pass, no tools.
+\item \textbf{B, Fixed pipeline:} the tools run in a fixed order (\texttt{detect} $\rightarrow$ \texttt{count} $\rightarrow$ \texttt{depth} $\rightarrow$ \texttt{spatial}), followed by one VLM call. The detection queries are the object phrases of the question, extracted with a word-list parser; depth is measured for the eight highest-scoring objects and relations for at most six pairs. \texttt{crop} is not used, because choosing what to inspect is a decision and this baseline makes none. This is also the \emph{fixed tool selection} ablation.
+\item \textbf{C, Agent without verification:} planner, tools and memory; the first draft answer is final. This is also the \emph{without verification} ablation.
+\item \textbf{D, Full agent:} planner, tools, memory and verifier.
+\item \textbf{E, Without memory:} like D, but the planner sees only the latest observation.
+\end{itemize}
+
+\subsection{Metrics}
+
+Answers are normalized (case, punctuation, number words, synonyms such as ``ball''/``sphere'', abstention phrases) before comparison. Let $N$ be the number of questions, $N_{\text{FP}}$ the number of false-premise questions, and $\hat{y}^{(0)}_i$ and $\hat{y}_i$ the initial and final answers to question $i$, with ground truth $y_i$:
+\begin{align}
+\text{Acc} &= \frac{1}{N} \sum_i \mathbb{1}[\hat{y}_i = y_i] \times 100\%, \\
+\text{HR} &= N_{\text{halluc}} / N_{\text{FP}} \times 100\%, \\
+\text{ERR} &= \frac{|\{i : \hat{y}^{(0)}_i \neq y_i,\ \hat{y}_i = y_i\}|}{|\{i : \hat{y}^{(0)}_i \neq y_i\}|} \times 100\%, \\
+\text{HRR} &= \frac{|\{i : \hat{y}^{(0)}_i = y_i,\ \hat{y}_i \neq y_i\}|}{|\{i : \hat{y}^{(0)}_i = y_i\}|} \times 100\%, \\
+T_{\text{avg}} &= \frac{1}{N} \sum_{i=1}^{N} T_i.
+\end{align}
+A response counts as hallucinated if, on a false-premise question, it gives an attribute value instead of stating that the object is absent. An empty answer or a bare ``yes''/``no'' is wrong but invents nothing, so it is not counted as a hallucination; hence HR and the accuracy on false-premise questions need not add up to 100\%. HRR, the harmful revision rate, measures the correct$\rightarrow$incorrect failure mode identified in~\cite{huang2024}. We also report the mean number of tool calls, VLM calls, tokens and GPU time per question, and the false abstention rate (``no such object'' answered to a question about an existing object). We report 95\% percentile bootstrap confidence intervals (10{,}000 resamples)~\cite{efron}, and test paired configurations with the exact McNemar test~\cite{mcnemar}, since all configurations answer the same questions; $p$-values are Holm-corrected over the ten pairs.
+
+\subsection{Implementation}
+
+The system is implemented in Python 3.10 with PyTorch 2.14.1 (CUDA 13.0) and Hugging Face Transformers 5.20.2, as a custom loop without an agent framework. Each run used a single NVIDIA GeForce RTX 3090 (24\,GB); the VLM runs in bfloat16 with at most 256 new tokens per call and no repetition penalty. Grounding DINO uses box and text thresholds of 0.35 and 0.25. All settings are stored with each result file. Running the five configurations on the test set took 101 minutes in total (A: 0.7, B: 4.4, C: 29.4, D: 33.6, E: 33.0 minutes). Code and instructions for reproducing every experiment are available at \tbd{repository URL}.
+
+% ======================================================================================
+\section{Results}
+
+\begin{table*}[t]
+\centering
+\caption{Main results of the first run (v1, raw detector; $N = 230$). Accuracy with 95\% bootstrap CI. HR: hallucination rate on false-premise questions. ERR / HRR: error recovery and harmful revision rates. Tools / VLM: mean calls per question.}
+\label{tab:main}
+\begin{tabular}{llcccccccc}
+\toprule
+& Config & Acc (\%) & 95\% CI & HR (\%) & ERR (\%) & HRR (\%) & Tools & VLM & $T_{\text{avg}}$ (s) \\
+\midrule
+A & Standalone & \textbf{84.3} & [79.6, 88.7] & \textbf{3.3} & -- & -- & 0 & 1 & \textbf{0.18} \\
+B & Fixed pipeline & 67.4 & [61.3, 73.5] & \textbf{3.3} & -- & -- & 10.5 & 1 & 1.16 \\
+C & No verifier & 77.4 & [72.2, 82.6] & 16.7 & -- & -- & 2.7 & 3.7 & 7.66 \\
+D & Full agent & 77.4 & [72.2, 82.6] & 20.0 & 7.7 (4/52) & 2.2 (4/178) & 2.7 & 4.4 & 8.77 \\
+E & No memory & 80.9 & [75.7, 85.7] & 16.7 & 10.9 (5/46) & 1.6 (3/184) & 2.5 & 4.5 & 8.61 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) per reasoning category ($n = 50$; false premise $n = 30$).}
+\label{tab:categories}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Config & Attribute & Spatial & Counting & Depth & False premise \\
+\midrule
+A & \textbf{94.0} & 84.0 & \textbf{92.0} & \textbf{86.0} & 53.3 \\
+B & 70.0 & 80.0 & 78.0 & 72.0 & 16.7 \\
+C & 86.0 & 80.0 & 74.0 & 74.0 & 70.0 \\
+D & 86.0 & 84.0 & 72.0 & 74.0 & 66.7 \\
+E & 80.0 & \textbf{88.0} & 74.0 & \textbf{86.0} & \textbf{73.3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired comparisons (exact McNemar test). $b$: questions only the first configuration answers correctly; $c$: only the second. $p_{\text{Holm}}$: Holm-corrected over the ten pairs.}
+\label{tab:mcnemar}
+\begin{tabular}{lcccc}
+\toprule
+Pair & $b$ & $c$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+A vs.\ B & 48 & 9 & $<$0.001 & $<$0.001 \\
+A vs.\ C & 34 & 18 & 0.036 & 0.219 \\
+A vs.\ D & 34 & 18 & 0.036 & 0.219 \\
+A vs.\ E & 28 & 20 & 0.312 & 1.000 \\
+B vs.\ C & 25 & 48 & 0.010 & 0.068 \\
+B vs.\ D & 24 & 47 & 0.009 & 0.068 \\
+B vs.\ E & 20 & 51 & $<$0.001 & 0.003 \\
+C vs.\ D & 4 & 4 & 1.000 & 1.000 \\
+C vs.\ E & 20 & 28 & 0.312 & 1.000 \\
+D vs.\ E & 19 & 27 & 0.302 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/accuracy_vs_latency.pdf}
+\caption{Accuracy versus average inference time per question for each configuration (error bars: 95\% CI).}
+\label{fig:latency}
+\end{figure}
+
+\subsection{Effect of tools (H1)}
+
+The standalone VLM is the most accurate configuration (Table~\ref{tab:main}): 84.3\%, against 77.4\% for the full agent and 67.4\% for the fixed pipeline. Only the difference to B is significant after correction ($p_{\text{Holm}} < 0.001$, Table~\ref{tab:mcnemar}); A vs.\ C and A vs.\ D are significant only before correction ($p = 0.036$, $p_{\text{Holm}} = 0.219$), and A vs.\ E is not ($p = 0.31$). Per category (Table~\ref{tab:categories}), the agent loses most on counting (D 72\% vs.\ A 92\%) and depth (74\% vs.\ 86\%), ties on spatial questions (84\% vs.\ 84\%), and gains only on false-premise questions (66.7\% vs.\ 53.3\%). On CLEVR, the standalone Qwen2.5-VL does not show the spatial weakness reported in~\cite{kamath2023}: it answers 84\% of spatial and 86\% of depth questions correctly. Whether this transfers to natural images is open, since CLEVR scenes are clean and the relations unambiguous. H1 is \emph{not supported}: dynamic tool use did not improve accuracy, and it lowered it on the counting and depth questions where it was expected to help most.
+
+\subsection{Effect of verification (H2)}
+
+On false-premise questions, all agents answer correctly more often than the standalone VLM (C 70.0\%, D 66.7\%, E 73.3\% vs.\ A 53.3\%), but their hallucination rate is higher (C 16.7\%, D 20.0\%, E 16.7\% vs.\ A 3.3\%). Both follow from how A fails: of its 30 answers, 16 were ``no such object'' and 13 a bare ``no'', which is wrong but invents no attribute. The agents abstain correctly more often, and when they fail, they name an attribute (e.g., ``cylinder'', ``metal''). Verification did not lower the hallucination rate: D's is 20.0\% against 16.7\% for C, which differs from D only by the verifier.
+
+In D, the verifier rejected at least one draft in 22 of the 230 questions. Four of the 52 initially incorrect answers were corrected (ERR 7.7\%), and four of the 178 initially correct answers were broken (HRR 2.2\%), so the net effect is zero: C and D have identical accuracy and disagree on exactly 4+4 questions. In E, five of 46 initially incorrect answers were corrected and three of 184 correct ones broken. ERR is thus higher than HRR as a rate, but in absolute numbers the corrections barely exceed the damage. This is closer to the intrinsic self-correction of~\cite{huang2024} than to the tool-grounded gains of~\cite{critic}, and for a concrete reason: the rule-based checks almost never fired. Of D's 28 rejections, 27 came from the VLM self-check and one from the count rule; all four harmful revisions were caused by the self-check. In practice, verification in this run was therefore intrinsic, not tool-grounded (Section~\ref{sec:discussion}). H2 is \emph{not supported}.
+
+\subsection{Ablations and memory}
+
+\emph{Verification} (D vs.\ C) changed no accuracy, as described above. \emph{Memory} (D vs.\ E): the agent without memory is not worse, but 3.5 points better (80.9\% vs.\ 77.4\%, $p = 0.30$), with the largest differences on depth (86\% vs.\ 74\%) and spatial questions (88\% vs.\ 84\%); the secondary hypothesis is not supported. A plausible reading is that a shorter context repeats fewer wrong detections to the planner, but the difference is not significant. \emph{Dynamic vs.\ fixed tool selection} (C/D vs.\ B) is the one component with a consistent benefit: +10.0 points for D ($p = 0.009$, $p_{\text{Holm}} = 0.068$) and +13.5 points for E ($p_{\text{Holm}} = 0.003$). \emph{Tools alone} (B vs.\ A) cost 16.9 points. Part of B's loss is not perceptual: in 29 of its 75 errors, B answered a ``what'' question with a number or with yes/no, i.e., it answered the tool output instead of the question (C and D: 11 of 52; A: 1 of 36). The largest single effect is therefore negative, from feeding the tool outputs to the model, and dynamic selection recovers part of it.
+
+\subsection{Efficiency (H4)}
+
+The agents use far fewer tool calls than the fixed pipeline (D 2.7 vs.\ B 10.5 per question) at higher accuracy, so H4 is \emph{supported} with respect to tool calls. The cost lies elsewhere (Fig.~\ref{fig:latency}): D needs 4.4 VLM calls, 4{,}704 input and 286 output tokens per question, against one call and 371 input tokens for A, and takes 8.77\,s on average, 49 times as long as A and 7.6 times as long as B. Verification adds 1.1\,s (+14\%), 0.8 VLM calls and 660 input tokens per question over C, without any accuracy gain. Following the cost-matching argument of~\cite{huang2024}, the overhead is not justified in this experiment: the cheapest configuration is also the most accurate one.
+
+\subsection{Loop behaviour}
+
+Of D's 230 runs, only 110 ended with an accepted draft answer. In 105 the loop was ended by the repeated-call rule, mostly after the planner asked for the same \texttt{detect} or \texttt{count} again, and in 15 by the step limit; in all these cases, the answer was forced from the memory. 27 questions (11.7\%) were answered without any tool call. No planner reply in C or D was unparseable after the one retry (one in E).
+
+\subsection{Failure analysis}
+\label{sec:failures}
+
+We classified all 52 failures of D automatically, by the first matching rule, checking the tool outputs against the CLEVR scene graphs: (1) verifier false alarm: the first draft was correct; (2) perception error: a \texttt{detect} or \texttt{count} call whose query consists only of CLEVR attribute words returned a different number of objects than the scene graph contains; (3) depth inversion: two boxes, matched to scene objects by their projected centers, were ordered against their true distance; (4) the loop ended without an accepted answer; (5) no tool was called; (6) wrong answer despite correct tool outputs (planning or reasoning error). Unparseable output did not occur.
+
+\begin{table}[t]
+\centering
+\caption{Sources of the 52 failures of configuration D, first matching rule.}
+\label{tab:failures}
+\begin{tabular}{lcc}
+\toprule
+Source & $n$ & \% \\
+\midrule
+Perception: wrong detection or count & 39 & 75.0 \\
+Verifier false alarm (harmful revision) & 4 & 7.7 \\
+Loop ended without an accepted answer & 4 & 7.7 \\
+Planning/reasoning error, tool outputs correct & 3 & 5.8 \\
+No tool called & 2 & 3.8 \\
+Depth inversion & 0 & 0.0 \\
+Unparseable planner output & 0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Perception errors dominate (Table~\ref{tab:failures}), but they must be read together with their frequency: of the 309 attribute-specific \texttt{detect}/\texttt{count} calls in D, 222 (72\%) returned the wrong number, and such errors also appear in 125 of the 154 correct answers that used one. Grounding DINO locates CLEVR objects reliably but largely ignores the color, size, material and even shape words of a query; on images outside the test set, the query ``object'' gave the exact object count in 23 of 24 images, a shape query in only 10 of 72 cases, and a query for an absent shape or color never returned an empty result (0 of 32). A typical trace: for ``How many small metallic balls are there?'' (answer 1), \texttt{count} returned 3 and the agent answered 2. Depth, in contrast, was reliable: none of the 24 box pairs matched to scene objects was inverted. The four harmful revisions were all caused by the VLM self-check. In one, the planner had correctly answered ``no such object'' to ``What is the material of the large gray sphere?''; the self-check rejected it with the correct observation ``The image contains a large gray cube, not a sphere'', and the planner then answered ``metal''. Since this classification is automatic, a manual inspection of a sample of traces is advisable before relying on the exact shares.
+
+% ======================================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Tools that are weaker than the backbone}
+
+The central result of the first run is that the agent's control flow worked, but its perception did not. Feeding tool outputs to the model in a fixed sequence (B) lowered accuracy by 17 points compared with the model alone, and letting the model choose its own tools (D) recovered 10 of them. Dynamic planning therefore limits the damage of unreliable tools, but it cannot turn them into an advantage. On CLEVR, Qwen2.5-VL is already a strong perceiver, and the detector was weaker than the backbone on the very questions the tools were meant to support. The only category where the tools helped, false-premise questions, is the one where the backbone alone is weakest. The same point emerges from the comparison with NS-VQA~\cite{nsvqa}, which reaches 99.8\% on CLEVR with a scene parser trained on it. Reasoning over a structured scene table is not the bottleneck; filling that table correctly without task-specific training is. The price of NS-VQA's accuracy is that its components are tied to CLEVR, whereas every component of our system can be applied to other images without retraining.
+
+\subsection{Verification without tool evidence}
+
+The verifier was designed to follow CRITIC~\cite{critic} and check answers against external evidence, but in practice it seldom did. Its missing-object rule needs a detection that returns nothing, which the raw detector almost never produced, and its count rule needs the planner's query to match the object phrase of the question exactly. The conservative design that was meant to prevent false alarms also kept the rules silent. Verification therefore fell back to the VLM's self-check, and its outcome, with corrections and harmful revisions roughly in balance, matches the intrinsic self-correction results of Huang et al.~\cite{huang2024} rather than the tool-grounded gains of CRITIC. A verifier that trusted the tools more would not have solved the problem: with a detector that returns a wrong count in 72\% of attribute-specific calls, it would have rejected more correct answers. Tool-grounded verification is only as good as the tools it relies on.
+
+\subsection{A revised detector}
+
+The failure analysis points to one change: let Grounding DINO only propose candidate boxes, and let the VLM confirm each candidate against the query, shown the full image with the box drawn in and an enlarged close-up. On 160 queries over 20 development images (not test images), this raised the number of exact counts from 39 to 134 and returned an empty result for all 28 queries about absent objects; size words remain the hardest. The check costs one short VLM call per candidate. In the same revision, configurations B--E see the question repeated after the tool results, to address the answer-type errors found in Section~\ref{sec:failures}; A's prompt is unchanged. We then ran all five configurations once more on the same test set, without further changes (Table~\ref{tab:v1v2}).
+
+\begin{table}[t]
+\centering
+\caption{First run (v1, raw detector) vs.\ second run (v2, VLM-checked detections), same 230 test questions. FP: false-premise questions ($n = 30$); Count: counting questions ($n = 50$).}
+\label{tab:v1v2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{2}{c}{Acc (\%)} & \multicolumn{2}{c}{FP (\%)} & \multicolumn{2}{c}{Count (\%)} & \multicolumn{2}{c}{HR (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& v1 & v2 & v1 & v2 & v1 & v2 & v1 & v2 \\
+\midrule
+A & 84.3 & 84.3 & 53.3 & 53.3 & 92.0 & 92.0 & 3.3 & 3.3 \\
+B & 67.4 & 78.3 & 16.7 & 100 & 78.0 & 64.0 & 3.3 & 0.0 \\
+C & 77.4 & 76.5 & 70.0 & 93.3 & 74.0 & 62.0 & 16.7 & 6.7 \\
+D & 77.4 & 76.5 & 66.7 & 93.3 & 72.0 & 62.0 & 20.0 & 6.7 \\
+E & 80.9 & 80.0 & 73.3 & 93.3 & 74.0 & 66.0 & 16.7 & 6.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The revision changed where the tools help, but not the overall ranking. The fixed pipeline gained the most (67.4\% to 78.3\%), because it calls the detector on every question; its accuracy on false-premise questions rose from 16.7\% to 100\%. All agents now answer 93.3\% of false-premise questions correctly, against 53.3\% for the standalone VLM, and their hallucination rate fell from 16.7--20.0\% to 6.7\%, close to the standalone model's 3.3\%. Counting, however, became worse for every tool-using configuration (62--66\%, against 92\% for A), which offsets the gain: the agents' overall accuracy stayed within one point of the first run (C and D: 76.5\%, E: 80.0\%). The standalone VLM remains the most accurate, and after Holm correction no pairwise difference is significant, including A vs.\ B ($p = 0.092$ before correction). The conclusions on H1, H2 and memory therefore do not change. C and D are again tied (4 vs.\ 4 discordant questions). In D, verification corrected 4 of 54 initially wrong answers and broke 4 of 176 correct ones, and all 36 rejections came from the VLM self-check, none from a rule. E again scored slightly above D (80.0\% vs.\ 76.5\%, $p = 0.268$).
+
+\subsection{Cost and when the agent is worth it}
+
+In neither run is the extra computation justified overall. In the first run the agent took 49 times as long as the standalone VLM and was less accurate; the revised detector raised its latency further, from 8.8 to 9.9\,s per question, with 12.4 VLM calls. The case for the agent is narrower: it is worth its cost on questions about objects that may not exist, where the revised agents answer correctly far more often than the model alone and rarely invent an attribute. Together, the two runs suggest that the useful part of the architecture is not that it adds tools, but that it can establish absence and that it lets the model decide when to use them. A practical design would call the tools selectively for questions that presuppose an object, and otherwise trust a strong backbone unless a tool is known to be more accurate than the model on that kind of question.
+
+% ======================================================================================
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Synthetic data.} CLEVR scenes are clean and simple, so results may not transfer to real images. GQA, or the spatial benchmarks of~\cite{kamath2023}, are natural next steps.
+\item \textbf{No compute-matched baseline.} Huang et al.~\cite{huang2024} recommend comparing against baselines with equal inference budgets, such as self-consistency with the same number of VLM calls. We report costs but do not include such a baseline.
+\item \textbf{The verifier trusts the tools.} Systematic detector or depth errors cannot be caught, and can even trigger harmful revisions. In the reported run, this was compounded by rules so conservative that they almost never fired.
+\item \textbf{Off-the-shelf detector.} Grounding DINO ignored most attribute words on CLEVR, so the v1 agent results measure the agent with a weak counting and detection tool. The v2 check fixes absent objects but not counting, and it was designed after seeing the v1 test results (though developed on separate development images), so the v2 numbers are a second analysis, not an independent confirmation.
+\item \textbf{Narrow hallucination measure.} Hallucination is measured only on templated false-premise questions, not in free-form answers. A bare ``no'' counts as wrong but not as hallucinated, which favors the standalone model on HR.
+\item \textbf{Single backbone and limited prompt tuning.} Only one VLM size was tested, and the planner prompts were not systematically tuned; they were developed on 50 development questions and include short advice on which tool fits which question. Prompt sensitivity, as reported for Toolformer~\cite{toolformer}, may affect the results.
+\item \textbf{Sample size.} With 230 questions, the confidence intervals are about $\pm$5 points (and $\pm$10 to 17 points per category), so smaller differences are not claimed.
+\end{itemize}
+
+% ======================================================================================
+\section{Conclusion}
+
+We presented a visual reasoning agent that chains CV tools step by step through a structured working memory and verifies each answer against the tool evidence inside its reasoning loop. It brings together the zero-shot modularity of VisProg, the structured scene representation of NS-VQA, and the evidence from CRITIC and Huang et al.\ that correction needs external feedback. On 230 CLEVR questions, the standalone Qwen2.5-VL-7B was more accurate (84.3\%) than every tool-using configuration, and the full agent (77.4\%) improved only on false-premise questions. Dynamic tool selection clearly outperformed a fixed pipeline with a quarter of the tool calls (H4), but neither tools (H1) nor verification (H2) nor memory improved accuracy, because the detector ignored attribute words and the rule-based checks therefore rarely applied. Letting the VLM confirm every detection (v2) made the agents reliable on questions about absent objects (93.3\% vs.\ 53.3\%) and cut their hallucination rate from 20.0\% to 6.7\%, but did not change these conclusions, because counting got worse. Future work includes evaluation on real images, a baseline matched for compute, a counting tool that is at least as accurate as the backbone, and verifiers that can estimate how reliable a tool output is.
+
+\section*{Acknowledgment}
+\tbd{Optional. If your university requires it, disclose the use of AI-assisted tools here.}
+
+% ======================================================================================
+\begin{thebibliography}{18}
+
+\bibitem{kamath2023}
+A.~Kamath, J.~Hessel, and K.-W. Chang, ``What's ``up'' with vision-language models? Investigating their struggle with spatial reasoning,'' in \emph{Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)}, 2023.
+
+\bibitem{spatialvlm}
+B.~Chen, Z.~Xu, S.~Kirmani, D.~Driess, P.~Florence, B.~Ichter, D.~Sadigh, L.~Guibas, and F.~Xia, ``SpatialVLM: Endowing vision-language models with spatial reasoning capabilities,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2024.
+
+\bibitem{woodpecker}
+S.~Yin, C.~Fu, S.~Zhao, T.~Xu, H.~Wang, D.~Sui, Y.~Shen, K.~Li, X.~Sun, and E.~Chen, ``Woodpecker: Hallucination correction for multimodal large language models,'' \emph{Science China Information Sciences}, 2024.
+
+\bibitem{nsvqa}
+K.~Yi, J.~Wu, C.~Gan, A.~Torralba, P.~Kohli, and J.~B. Tenenbaum, ``Neural-symbolic VQA: Disentangling reasoning from vision and language understanding,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2018.
+
+\bibitem{visprog}
+T.~Gupta and A.~Kembhavi, ``Visual programming: Compositional visual reasoning without training,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2023.
+
+\bibitem{huang2024}
+J.~Huang, X.~Chen, S.~Mishra, H.~S. Zheng, A.~W. Yu, X.~Song, and D.~Zhou, ``Large language models cannot self-correct reasoning yet,'' in \emph{Int. Conf. Learning Representations (ICLR)}, 2024.
+
+\bibitem{critic}
+Z.~Gou, Z.~Shao, Y.~Gong, Y.~Shen, Y.~Yang, N.~Duan, and W.~Chen, ``CRITIC: Large language models can self-correct with tool-interactive critiquing,'' in \emph{Int. Conf. Learning Representations (ICLR)}, 2024.
+
+\bibitem{toolformer}
+T.~Schick, J.~Dwivedi-Yu, R.~Dess\`{\i}, R.~Raileanu, M.~Lomeli, L.~Zettlemoyer, N.~Cancedda, and T.~Scialom, ``Toolformer: Language models can teach themselves to use tools,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+
+\bibitem{vipergpt}
+D.~Sur\'{\i}s, S.~Menon, and C.~Vondrick, ``ViperGPT: Visual inference via python execution for reasoning,'' in \emph{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2023.
+
+\bibitem{react}
+S.~Yao, J.~Zhao, D.~Yu, N.~Du, I.~Shafran, K.~Narasimhan, and Y.~Cao, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Int. Conf. Learning Representations (ICLR)}, 2023.
+
+\bibitem{rohrbach2018}
+A.~Rohrbach, L.~A. Hendricks, K.~Burns, T.~Darrell, and K.~Saenko, ``Object hallucination in image captioning,'' in \emph{Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)}, 2018.
+
+\bibitem{pope}
+Y.~Li, Y.~Du, K.~Zhou, J.~Wang, W.~X. Zhao, and J.-R. Wen, ``Evaluating object hallucination in large vision-language models,'' in \emph{Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)}, 2023.
+
+\bibitem{groundingdino}
+S.~Liu, Z.~Zeng, T.~Ren, F.~Li, H.~Zhang, J.~Yang, Q.~Jiang, C.~Li, J.~Yang, H.~Su, J.~Zhu, and L.~Zhang, ``Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection,'' in \emph{Proc. European Conf. Computer Vision (ECCV)}, 2024.
+
+\bibitem{depthanything}
+L.~Yang, B.~Kang, Z.~Huang, Z.~Zhao, X.~Xu, J.~Feng, and H.~Zhao, ``Depth anything V2,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{clevr}
+J.~Johnson, B.~Hariharan, L.~van~der Maaten, L.~Fei-Fei, C.~L. Zitnick, and R.~Girshick, ``CLEVR: A diagnostic dataset for compositional language and elementary visual reasoning,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2017.
+
+\bibitem{qwen25vl}
+S.~Bai \emph{et al.}, ``Qwen2.5-VL technical report,'' \emph{arXiv preprint arXiv:2502.13923}, 2025.
+
+\bibitem{efron}
+B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+
+\bibitem{mcnemar}
+Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp.~153--157, 1947.
+
+\end{thebibliography}
+
+\end{document}

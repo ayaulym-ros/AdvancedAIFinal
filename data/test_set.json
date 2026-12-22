@@ -1,0 +1,1992 @@
+[
+  {
+    "id": "clevr_089302",
+    "question": "What shape is the yellow object that is made of the same material as the tiny red cube?",
+    "answer": "sphere",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008931.png"
+  },
+  {
+    "id": "clevr_132519",
+    "question": "What size is the other metal thing that is the same shape as the small cyan thing?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013252.png"
+  },
+  {
+    "id": "clevr_093146",
+    "question": "There is a rubber thing that is the same color as the large rubber block; what is its shape?",
+    "answer": "cube",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009315.png"
+  },
+  {
+    "id": "clevr_141881",
+    "question": "The rubber object that is the same color as the matte cube is what size?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014189.png"
+  },
+  {
+    "id": "clevr_073666",
+    "question": "What material is the large red ball?",
+    "answer": "metal",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007367.png"
+  },
+  {
+    "id": "clevr_073316",
+    "question": "What is the color of the ball that is the same size as the red rubber thing?",
+    "answer": "yellow",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007332.png"
+  },
+  {
+    "id": "clevr_000567",
+    "question": "The small object that is made of the same material as the large cyan block is what color?",
+    "answer": "yellow",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000056.png"
+  },
+  {
+    "id": "clevr_143377",
+    "question": "There is a object that is the same size as the red rubber sphere; what is its shape?",
+    "answer": "sphere",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014338.png"
+  },
+  {
+    "id": "clevr_057710",
+    "question": "What shape is the large blue thing?",
+    "answer": "cylinder",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005771.png"
+  },
+  {
+    "id": "clevr_071192",
+    "question": "There is another small rubber object that is the same shape as the purple matte thing; what is its color?",
+    "answer": "cyan",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007120.png"
+  },
+  {
+    "id": "clevr_062784",
+    "question": "What size is the yellow block that is made of the same material as the tiny green thing?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006279.png"
+  },
+  {
+    "id": "clevr_069995",
+    "question": "The small cylinder is what color?",
+    "answer": "purple",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007000.png"
+  },
+  {
+    "id": "clevr_035292",
+    "question": "There is a purple cylinder that is the same material as the large blue thing; what size is it?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003529.png"
+  },
+  {
+    "id": "clevr_110517",
+    "question": "What is the size of the red thing that is the same material as the large yellow thing?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011052.png"
+  },
+  {
+    "id": "clevr_011560",
+    "question": "There is a big cyan thing that is the same shape as the gray object; what is it made of?",
+    "answer": "metal",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001156.png"
+  },
+  {
+    "id": "clevr_015638",
+    "question": "What size is the cyan matte cylinder?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001563.png"
+  },
+  {
+    "id": "clevr_141613",
+    "question": "There is a brown rubber object; what shape is it?",
+    "answer": "cube",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014162.png"
+  },
+  {
+    "id": "clevr_039667",
+    "question": "There is a metallic thing that is the same size as the brown matte object; what color is it?",
+    "answer": "brown",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003966.png"
+  },
+  {
+    "id": "clevr_043388",
+    "question": "What size is the gray cylinder?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004338.png"
+  },
+  {
+    "id": "clevr_000912",
+    "question": "The large metal cube has what color?",
+    "answer": "green",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000091.png"
+  },
+  {
+    "id": "clevr_100350",
+    "question": "What shape is the rubber thing that is the same color as the tiny metallic sphere?",
+    "answer": "cube",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010035.png"
+  },
+  {
+    "id": "clevr_104735",
+    "question": "What is the color of the small block that is made of the same material as the gray cylinder?",
+    "answer": "purple",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010474.png"
+  },
+  {
+    "id": "clevr_076982",
+    "question": "What is the size of the brown metallic object that is the same shape as the tiny gray object?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007699.png"
+  },
+  {
+    "id": "clevr_101461",
+    "question": "There is another thing that is the same color as the big matte object; what material is it?",
+    "answer": "rubber",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010147.png"
+  },
+  {
+    "id": "clevr_116525",
+    "question": "There is a big brown object that is made of the same material as the small cyan block; what is its shape?",
+    "answer": "cube",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011653.png"
+  },
+  {
+    "id": "clevr_007571",
+    "question": "The red metallic object is what size?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000757.png"
+  },
+  {
+    "id": "clevr_032850",
+    "question": "There is a big matte object that is the same color as the large cylinder; what is its shape?",
+    "answer": "cube",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003285.png"
+  },
+  {
+    "id": "clevr_022917",
+    "question": "What shape is the brown thing that is the same size as the red sphere?",
+    "answer": "cylinder",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002291.png"
+  },
+  {
+    "id": "clevr_016737",
+    "question": "There is another rubber object that is the same shape as the cyan thing; what size is it?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001673.png"
+  },
+  {
+    "id": "clevr_078515",
+    "question": "The green sphere has what size?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007852.png"
+  },
+  {
+    "id": "clevr_035362",
+    "question": "What material is the thing that is the same color as the tiny rubber sphere?",
+    "answer": "metal",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003536.png"
+  },
+  {
+    "id": "clevr_022952",
+    "question": "There is another tiny matte thing that is the same shape as the cyan matte object; what color is it?",
+    "answer": "gray",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002295.png"
+  },
+  {
+    "id": "clevr_131844",
+    "question": "What is the shape of the yellow thing?",
+    "answer": "cube",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013185.png"
+  },
+  {
+    "id": "clevr_037866",
+    "question": "There is a brown metal object that is the same shape as the large blue rubber object; what is its size?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003786.png"
+  },
+  {
+    "id": "clevr_095436",
+    "question": "What is the size of the other yellow object that is the same shape as the shiny object?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009544.png"
+  },
+  {
+    "id": "clevr_139899",
+    "question": "How big is the green metallic thing?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013990.png"
+  },
+  {
+    "id": "clevr_127707",
+    "question": "There is a green metallic object that is the same shape as the large blue thing; what size is it?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012771.png"
+  },
+  {
+    "id": "clevr_028634",
+    "question": "There is a cyan thing; what shape is it?",
+    "answer": "cube",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002863.png"
+  },
+  {
+    "id": "clevr_000444",
+    "question": "What color is the other matte thing that is the same shape as the small cyan thing?",
+    "answer": "green",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000044.png"
+  },
+  {
+    "id": "clevr_027636",
+    "question": "The brown cube has what size?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002763.png"
+  },
+  {
+    "id": "clevr_042893",
+    "question": "There is a green block that is the same size as the purple shiny cube; what is its material?",
+    "answer": "metal",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004289.png"
+  },
+  {
+    "id": "clevr_100381",
+    "question": "What is the color of the other ball that is made of the same material as the big sphere?",
+    "answer": "blue",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010039.png"
+  },
+  {
+    "id": "clevr_058850",
+    "question": "There is a gray object that is the same shape as the small yellow metal object; what is its size?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005885.png"
+  },
+  {
+    "id": "clevr_124072",
+    "question": "The metallic cube is what size?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012408.png"
+  },
+  {
+    "id": "clevr_096746",
+    "question": "There is a yellow cylinder that is the same material as the big purple cylinder; what is its size?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009675.png"
+  },
+  {
+    "id": "clevr_084703",
+    "question": "What size is the blue thing that is the same material as the small red thing?",
+    "answer": "small",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008471.png"
+  },
+  {
+    "id": "clevr_005994",
+    "question": "The red shiny thing is what size?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000599.png"
+  },
+  {
+    "id": "clevr_097481",
+    "question": "What is the large cyan object made of?",
+    "answer": "rubber",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009749.png"
+  },
+  {
+    "id": "clevr_143138",
+    "question": "What size is the yellow thing that is made of the same material as the purple sphere?",
+    "answer": "large",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014314.png"
+  },
+  {
+    "id": "clevr_064251",
+    "question": "There is a cube that is the same color as the big metallic ball; what is its material?",
+    "answer": "rubber",
+    "category": "attribute",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006426.png"
+  },
+  {
+    "id": "clevr_083537",
+    "question": "What number of other matte things are the same shape as the gray object?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008354.png"
+  },
+  {
+    "id": "clevr_107465",
+    "question": "How many shiny things are both behind the big cyan block and on the left side of the gray block?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010747.png"
+  },
+  {
+    "id": "clevr_030379",
+    "question": "What number of tiny balls have the same color as the small matte object?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003037.png"
+  },
+  {
+    "id": "clevr_076683",
+    "question": "What number of objects are either red rubber cylinders or metallic cylinders that are on the right side of the green cylinder?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007669.png"
+  },
+  {
+    "id": "clevr_125338",
+    "question": "What number of large objects are right of the large matte cylinder in front of the cylinder that is left of the brown cylinder?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012534.png"
+  },
+  {
+    "id": "clevr_085756",
+    "question": "How many things are red matte objects or things that are to the left of the large green metal thing?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008576.png"
+  },
+  {
+    "id": "clevr_072729",
+    "question": "What number of things are either large green rubber cubes or large things behind the tiny cyan object?",
+    "answer": "4",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007273.png"
+  },
+  {
+    "id": "clevr_074057",
+    "question": "How many big things are behind the matte object that is in front of the large yellow thing?",
+    "answer": "3",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007406.png"
+  },
+  {
+    "id": "clevr_103982",
+    "question": "How many small metallic balls are there?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010399.png"
+  },
+  {
+    "id": "clevr_147652",
+    "question": "What number of cubes are the same color as the small metal object?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014766.png"
+  },
+  {
+    "id": "clevr_075970",
+    "question": "How many other objects are there of the same size as the purple thing?",
+    "answer": "4",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007597.png"
+  },
+  {
+    "id": "clevr_047561",
+    "question": "What number of things are either tiny purple rubber things or large objects behind the green sphere?",
+    "answer": "3",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004756.png"
+  },
+  {
+    "id": "clevr_022379",
+    "question": "There is a tiny cube left of the cyan rubber object that is to the left of the large matte cylinder; how many spheres are behind it?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002237.png"
+  },
+  {
+    "id": "clevr_011874",
+    "question": "How many red metal objects are there?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001187.png"
+  },
+  {
+    "id": "clevr_147017",
+    "question": "How many small things are the same material as the tiny green sphere?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014702.png"
+  },
+  {
+    "id": "clevr_145679",
+    "question": "What number of objects are either big yellow matte things in front of the green sphere or objects on the right side of the tiny ball?",
+    "answer": "8",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014568.png"
+  },
+  {
+    "id": "clevr_119935",
+    "question": "There is a small cyan thing in front of the rubber thing behind the cyan metallic sphere; what number of rubber balls are right of it?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011994.png"
+  },
+  {
+    "id": "clevr_105229",
+    "question": "How many things are either large objects behind the matte cube or small shiny balls?",
+    "answer": "4",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010523.png"
+  },
+  {
+    "id": "clevr_148607",
+    "question": "How many objects are either metal things behind the small yellow object or small yellow shiny spheres?",
+    "answer": "5",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014861.png"
+  },
+  {
+    "id": "clevr_101182",
+    "question": "There is a small metallic block that is on the right side of the large blue thing; what number of small cyan objects are to the right of it?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010119.png"
+  },
+  {
+    "id": "clevr_136982",
+    "question": "How many shiny blocks are the same size as the purple metal cylinder?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013699.png"
+  },
+  {
+    "id": "clevr_001574",
+    "question": "How many other things are there of the same size as the gray rubber object?",
+    "answer": "5",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000157.png"
+  },
+  {
+    "id": "clevr_119470",
+    "question": "What number of red things are the same shape as the large cyan object?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011947.png"
+  },
+  {
+    "id": "clevr_015460",
+    "question": "What number of small cubes are behind the rubber ball that is on the left side of the big ball in front of the red shiny thing?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001546.png"
+  },
+  {
+    "id": "clevr_118228",
+    "question": "What number of objects are either rubber things in front of the large gray cylinder or green things right of the big red thing?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011823.png"
+  },
+  {
+    "id": "clevr_115193",
+    "question": "How many tiny things are both on the right side of the tiny metal cylinder and on the left side of the blue rubber ball?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011520.png"
+  },
+  {
+    "id": "clevr_094777",
+    "question": "How many things are either tiny purple objects or metallic balls that are in front of the green block?",
+    "answer": "3",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009478.png"
+  },
+  {
+    "id": "clevr_009515",
+    "question": "How many things are small things to the left of the brown object or blue rubber balls?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000951.png"
+  },
+  {
+    "id": "clevr_049717",
+    "question": "What number of matte objects are either small cyan balls or cyan things?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004971.png"
+  },
+  {
+    "id": "clevr_101715",
+    "question": "What number of other objects are the same color as the big cylinder?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010172.png"
+  },
+  {
+    "id": "clevr_083417",
+    "question": "How many other objects are the same size as the purple object?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008342.png"
+  },
+  {
+    "id": "clevr_122750",
+    "question": "What number of green things are small metallic cylinders or balls?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012275.png"
+  },
+  {
+    "id": "clevr_098959",
+    "question": "How many other objects are there of the same color as the metallic ball?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009896.png"
+  },
+  {
+    "id": "clevr_043334",
+    "question": "How many yellow things have the same shape as the gray shiny thing?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004333.png"
+  },
+  {
+    "id": "clevr_127551",
+    "question": "How many large things are both in front of the large green ball and behind the purple cylinder?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012756.png"
+  },
+  {
+    "id": "clevr_066360",
+    "question": "How many objects are tiny objects in front of the brown cylinder or big cylinders?",
+    "answer": "3",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006636.png"
+  },
+  {
+    "id": "clevr_138837",
+    "question": "What number of things are either small cyan shiny objects or tiny cubes?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013884.png"
+  },
+  {
+    "id": "clevr_071857",
+    "question": "There is a rubber cylinder right of the yellow metallic thing; what number of big purple rubber objects are in front of it?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007186.png"
+  },
+  {
+    "id": "clevr_040256",
+    "question": "How many things are large gray things behind the small blue block or big objects that are behind the tiny blue rubber block?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004025.png"
+  },
+  {
+    "id": "clevr_024257",
+    "question": "How many cylinders are brown things or big gray things?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002425.png"
+  },
+  {
+    "id": "clevr_037648",
+    "question": "What number of cyan matte blocks have the same size as the green metallic cube?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003764.png"
+  },
+  {
+    "id": "clevr_005236",
+    "question": "How many things are either small metal spheres or blocks that are to the left of the big shiny cylinder?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000523.png"
+  },
+  {
+    "id": "clevr_036161",
+    "question": "What number of tiny purple things are left of the purple rubber cylinder?",
+    "answer": "0",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003616.png"
+  },
+  {
+    "id": "clevr_066655",
+    "question": "What number of objects are brown objects or things that are behind the brown shiny object?",
+    "answer": "3",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006666.png"
+  },
+  {
+    "id": "clevr_007383",
+    "question": "How many other objects are the same material as the large yellow cylinder?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000738.png"
+  },
+  {
+    "id": "clevr_116251",
+    "question": "How many gray objects are cylinders or big matte balls?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011626.png"
+  },
+  {
+    "id": "clevr_075098",
+    "question": "How many cubes are the same color as the shiny cylinder?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007510.png"
+  },
+  {
+    "id": "clevr_089530",
+    "question": "How many large shiny things are the same color as the big ball?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008953.png"
+  },
+  {
+    "id": "clevr_074010",
+    "question": "What number of cubes are cyan things or big red things?",
+    "answer": "1",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007401.png"
+  },
+  {
+    "id": "clevr_129663",
+    "question": "What number of other objects are there of the same material as the large blue object?",
+    "answer": "2",
+    "category": "counting",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012967.png"
+  },
+  {
+    "id": "clevr_013766",
+    "question": "What is the color of the large shiny ball to the right of the large gray rubber cylinder?",
+    "answer": "purple",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001376.png"
+  },
+  {
+    "id": "clevr_101274",
+    "question": "Is the color of the rubber object on the right side of the large blue rubber block the same as the tiny shiny ball?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010128.png"
+  },
+  {
+    "id": "clevr_058656",
+    "question": "Does the tiny thing to the right of the matte cylinder have the same shape as the big blue thing?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005866.png"
+  },
+  {
+    "id": "clevr_112392",
+    "question": "There is a tiny metal object that is right of the gray object; is it the same color as the matte cube?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011240.png"
+  },
+  {
+    "id": "clevr_122068",
+    "question": "There is a green thing that is right of the green cylinder; what shape is it?",
+    "answer": "sphere",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012207.png"
+  },
+  {
+    "id": "clevr_101782",
+    "question": "Are there fewer tiny cylinders that are left of the tiny red rubber object than blue cylinders?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010179.png"
+  },
+  {
+    "id": "clevr_089972",
+    "question": "There is a small rubber object; is its color the same as the small shiny object right of the green rubber thing?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008998.png"
+  },
+  {
+    "id": "clevr_052538",
+    "question": "Is the size of the green matte thing the same as the shiny sphere that is to the left of the blue cylinder?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005253.png"
+  },
+  {
+    "id": "clevr_141526",
+    "question": "There is a cylinder that is on the left side of the yellow thing left of the tiny red object; what is its color?",
+    "answer": "purple",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014153.png"
+  },
+  {
+    "id": "clevr_048411",
+    "question": "What is the size of the thing left of the tiny shiny object to the left of the object that is on the right side of the small blue thing?",
+    "answer": "small",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004841.png"
+  },
+  {
+    "id": "clevr_086635",
+    "question": "What material is the sphere that is to the right of the tiny red thing that is to the right of the tiny sphere that is to the left of the matte cylinder made of?",
+    "answer": "rubber",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008664.png"
+  },
+  {
+    "id": "clevr_043694",
+    "question": "Is the number of large matte cylinders left of the metallic cylinder the same as the number of large green cubes?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004369.png"
+  },
+  {
+    "id": "clevr_002941",
+    "question": "What color is the tiny metallic ball that is on the left side of the tiny brown metallic block that is on the right side of the small gray cylinder?",
+    "answer": "brown",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000294.png"
+  },
+  {
+    "id": "clevr_043655",
+    "question": "Do the big cylinder to the left of the large green metallic thing and the big matte block have the same color?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004365.png"
+  },
+  {
+    "id": "clevr_074087",
+    "question": "There is a purple thing that is to the left of the metallic cylinder; what material is it?",
+    "answer": "rubber",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007409.png"
+  },
+  {
+    "id": "clevr_076409",
+    "question": "Does the brown object that is to the right of the red rubber block have the same shape as the cyan object?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007641.png"
+  },
+  {
+    "id": "clevr_057922",
+    "question": "There is a blue thing; is it the same shape as the rubber thing that is right of the small cylinder?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005793.png"
+  },
+  {
+    "id": "clevr_149141",
+    "question": "Is the material of the green ball the same as the big ball on the right side of the large shiny ball?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014915.png"
+  },
+  {
+    "id": "clevr_141224",
+    "question": "Are there the same number of yellow metallic spheres that are on the left side of the small matte ball and large green blocks?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014123.png"
+  },
+  {
+    "id": "clevr_138968",
+    "question": "Are there fewer small cubes that are left of the tiny cylinder than large gray rubber things?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013897.png"
+  },
+  {
+    "id": "clevr_128925",
+    "question": "Is the number of large blue metal balls that are on the right side of the purple thing the same as the number of gray rubber cubes to the right of the blue object?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012893.png"
+  },
+  {
+    "id": "clevr_122354",
+    "question": "What shape is the red rubber thing to the right of the big rubber block?",
+    "answer": "cylinder",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012236.png"
+  },
+  {
+    "id": "clevr_073410",
+    "question": "There is a cylinder on the right side of the large green cylinder; does it have the same color as the tiny metallic cube?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007341.png"
+  },
+  {
+    "id": "clevr_076129",
+    "question": "What material is the tiny cylinder that is to the left of the red cylinder to the right of the small purple object?",
+    "answer": "metal",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007613.png"
+  },
+  {
+    "id": "clevr_107145",
+    "question": "What is the color of the rubber thing that is both to the right of the large yellow sphere and to the left of the large cyan cube?",
+    "answer": "gray",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010715.png"
+  },
+  {
+    "id": "clevr_116136",
+    "question": "The rubber cylinder that is to the left of the red cylinder is what color?",
+    "answer": "yellow",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011614.png"
+  },
+  {
+    "id": "clevr_103026",
+    "question": "What is the size of the matte object to the right of the green metal cylinder?",
+    "answer": "large",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010303.png"
+  },
+  {
+    "id": "clevr_130003",
+    "question": "Do the big red metal thing and the large object right of the big metallic ball have the same shape?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013001.png"
+  },
+  {
+    "id": "clevr_024781",
+    "question": "Is the number of small brown objects that are right of the big red rubber cylinder greater than the number of cyan metallic balls?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002478.png"
+  },
+  {
+    "id": "clevr_114949",
+    "question": "Does the large brown cylinder have the same material as the large blue thing right of the gray matte thing?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011495.png"
+  },
+  {
+    "id": "clevr_095717",
+    "question": "Do the tiny metal ball and the metallic cube that is right of the metal ball have the same color?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009572.png"
+  },
+  {
+    "id": "clevr_082610",
+    "question": "Are there fewer small metal spheres to the right of the big rubber cube than large red metallic balls?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008261.png"
+  },
+  {
+    "id": "clevr_061614",
+    "question": "Is the number of big balls that are to the right of the large yellow thing greater than the number of large purple metallic things?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006162.png"
+  },
+  {
+    "id": "clevr_025354",
+    "question": "Are there fewer tiny purple balls left of the big red object than tiny red things that are to the right of the gray block?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002535.png"
+  },
+  {
+    "id": "clevr_028525",
+    "question": "Is the shape of the shiny thing left of the gray metal ball the same as  the green rubber thing?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002852.png"
+  },
+  {
+    "id": "clevr_006337",
+    "question": "Is the number of rubber cylinders that are on the right side of the brown cylinder less than the number of cyan cylinders to the right of the purple matte block?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000633.png"
+  },
+  {
+    "id": "clevr_037339",
+    "question": "Is the number of blue cubes right of the large gray metal thing the same as the number of big green cylinders?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003734.png"
+  },
+  {
+    "id": "clevr_072710",
+    "question": "There is a yellow matte object; are there any large matte things left of it?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007271.png"
+  },
+  {
+    "id": "clevr_076622",
+    "question": "Is the size of the red thing that is to the left of the purple sphere the same as the red matte thing?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007663.png"
+  },
+  {
+    "id": "clevr_079572",
+    "question": "Does the big object right of the purple rubber ball have the same shape as the red object?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007958.png"
+  },
+  {
+    "id": "clevr_035867",
+    "question": "How big is the thing that is to the right of the big cyan metallic object and on the left side of the block?",
+    "answer": "large",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003586.png"
+  },
+  {
+    "id": "clevr_030514",
+    "question": "Is the material of the red ball the same as the red cylinder that is left of the tiny brown shiny object?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003051.png"
+  },
+  {
+    "id": "clevr_024211",
+    "question": "Do the big green cylinder and the small cube on the right side of the big block have the same material?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002421.png"
+  },
+  {
+    "id": "clevr_099003",
+    "question": "What color is the tiny cylinder that is right of the big red cylinder?",
+    "answer": "yellow",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009901.png"
+  },
+  {
+    "id": "clevr_106016",
+    "question": "What is the shape of the tiny gray metallic thing to the left of the block?",
+    "answer": "sphere",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010602.png"
+  },
+  {
+    "id": "clevr_149883",
+    "question": "The big metallic cylinder left of the big cyan block that is right of the rubber cube that is left of the large yellow metal thing is what color?",
+    "answer": "yellow",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014989.png"
+  },
+  {
+    "id": "clevr_004874",
+    "question": "Are there any big brown things to the right of the large metal cube?",
+    "answer": "no",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000487.png"
+  },
+  {
+    "id": "clevr_104703",
+    "question": "There is a matte block to the right of the brown metal block; is it the same size as the rubber sphere that is to the left of the tiny sphere?",
+    "answer": "yes",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010471.png"
+  },
+  {
+    "id": "clevr_099679",
+    "question": "The small matte sphere that is to the right of the gray metallic thing to the right of the yellow matte ball is what color?",
+    "answer": "green",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009968.png"
+  },
+  {
+    "id": "clevr_124833",
+    "question": "What is the shape of the tiny thing that is to the left of the rubber cylinder and to the right of the purple object?",
+    "answer": "sphere",
+    "category": "spatial",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012484.png"
+  },
+  {
+    "id": "clevr_071347",
+    "question": "Does the matte object behind the cube have the same size as the brown shiny cylinder?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007135.png"
+  },
+  {
+    "id": "clevr_029041",
+    "question": "There is a cylinder that is on the left side of the big matte thing and behind the small ball; what size is it?",
+    "answer": "small",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002904.png"
+  },
+  {
+    "id": "clevr_011373",
+    "question": "There is a rubber object that is both behind the brown metallic block and in front of the purple ball; what shape is it?",
+    "answer": "cube",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001137.png"
+  },
+  {
+    "id": "clevr_102840",
+    "question": "There is a large metal ball that is in front of the shiny cylinder; what is its color?",
+    "answer": "gray",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010284.png"
+  },
+  {
+    "id": "clevr_051850",
+    "question": "The red object on the right side of the red thing that is to the left of the object in front of the small red object is made of what material?",
+    "answer": "metal",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005185.png"
+  },
+  {
+    "id": "clevr_013686",
+    "question": "What is the size of the brown cylinder that is in front of the tiny cyan object that is behind the metal sphere that is on the left side of the tiny blue cylinder?",
+    "answer": "large",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001368.png"
+  },
+  {
+    "id": "clevr_023545",
+    "question": "Are there more small metallic objects right of the yellow cylinder than big cylinders that are in front of the small red metal cylinder?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002354.png"
+  },
+  {
+    "id": "clevr_032246",
+    "question": "What is the size of the metal thing that is behind the big yellow metallic sphere?",
+    "answer": "small",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003224.png"
+  },
+  {
+    "id": "clevr_027130",
+    "question": "Are there any matte cubes that are behind the shiny thing right of the big cyan cube?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002713.png"
+  },
+  {
+    "id": "clevr_016282",
+    "question": "What is the size of the sphere that is to the right of the big rubber cube to the right of the tiny matte block that is in front of the big red metal thing?",
+    "answer": "large",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001628.png"
+  },
+  {
+    "id": "clevr_066729",
+    "question": "There is a gray object that is right of the big sphere; is it the same size as the cylinder behind the green object?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006673.png"
+  },
+  {
+    "id": "clevr_108079",
+    "question": "What is the size of the matte thing that is in front of the yellow cylinder and behind the green metal object?",
+    "answer": "large",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010808.png"
+  },
+  {
+    "id": "clevr_026003",
+    "question": "Does the green metal object have the same size as the green object that is in front of the blue shiny cylinder?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002600.png"
+  },
+  {
+    "id": "clevr_129979",
+    "question": "Is the cube in front of the purple shiny thing made of the same material as the blue cube?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012998.png"
+  },
+  {
+    "id": "clevr_066663",
+    "question": "There is a shiny block; are there any red cylinders behind it?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006667.png"
+  },
+  {
+    "id": "clevr_087684",
+    "question": "What is the shape of the big matte object that is behind the brown shiny object on the left side of the large blue matte object?",
+    "answer": "cylinder",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008769.png"
+  },
+  {
+    "id": "clevr_132275",
+    "question": "There is a thing that is both behind the small green metallic cube and to the left of the purple matte cube; what material is it?",
+    "answer": "rubber",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013228.png"
+  },
+  {
+    "id": "clevr_099627",
+    "question": "Is the material of the tiny object to the left of the large matte object the same as the thing that is in front of the small green thing?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009963.png"
+  },
+  {
+    "id": "clevr_126327",
+    "question": "There is a gray metallic ball in front of the green object; is its size the same as the brown metallic object?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012633.png"
+  },
+  {
+    "id": "clevr_037958",
+    "question": "The tiny blue cube that is behind the tiny cube in front of the big gray block is made of what material?",
+    "answer": "rubber",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003795.png"
+  },
+  {
+    "id": "clevr_050078",
+    "question": "Are there the same number of big gray rubber objects that are right of the rubber cylinder and gray matte blocks that are in front of the ball?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005007.png"
+  },
+  {
+    "id": "clevr_110073",
+    "question": "The sphere that is on the right side of the cyan metal thing on the right side of the cyan cube behind the purple rubber thing is made of what material?",
+    "answer": "rubber",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011008.png"
+  },
+  {
+    "id": "clevr_042477",
+    "question": "What is the color of the metal thing on the right side of the large metal thing in front of the large shiny thing on the right side of the large blue object?",
+    "answer": "yellow",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004247.png"
+  },
+  {
+    "id": "clevr_043459",
+    "question": "There is a purple thing right of the tiny cube that is behind the red rubber object; what is its material?",
+    "answer": "rubber",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004346.png"
+  },
+  {
+    "id": "clevr_078395",
+    "question": "What color is the cylinder to the left of the large matte object that is in front of the big matte thing behind the small rubber sphere?",
+    "answer": "yellow",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007840.png"
+  },
+  {
+    "id": "clevr_062057",
+    "question": "There is a rubber ball that is to the left of the brown shiny thing that is in front of the small red rubber cube; what size is it?",
+    "answer": "small",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006206.png"
+  },
+  {
+    "id": "clevr_015266",
+    "question": "What is the color of the large cylinder in front of the large rubber cylinder that is behind the small metallic block?",
+    "answer": "yellow",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_001526.png"
+  },
+  {
+    "id": "clevr_107083",
+    "question": "What is the size of the thing that is behind the large object?",
+    "answer": "small",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010709.png"
+  },
+  {
+    "id": "clevr_044304",
+    "question": "Are there the same number of big objects in front of the large yellow metal cube and red cylinders?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004430.png"
+  },
+  {
+    "id": "clevr_136637",
+    "question": "What is the size of the cube to the right of the object behind the gray cylinder?",
+    "answer": "large",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013664.png"
+  },
+  {
+    "id": "clevr_006994",
+    "question": "Is the number of big green cylinders behind the big green object the same as the number of small matte spheres in front of the tiny rubber sphere?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000699.png"
+  },
+  {
+    "id": "clevr_087407",
+    "question": "Is the ball in front of the shiny cube made of the same material as the green ball behind the metallic block?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008741.png"
+  },
+  {
+    "id": "clevr_020895",
+    "question": "Are there fewer green rubber things that are right of the tiny object than matte spheres that are behind the blue matte ball?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002089.png"
+  },
+  {
+    "id": "clevr_008900",
+    "question": "Is the number of tiny purple matte things that are behind the small block less than the number of large red blocks?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000890.png"
+  },
+  {
+    "id": "clevr_052308",
+    "question": "What color is the large rubber object that is behind the matte sphere and in front of the big yellow thing?",
+    "answer": "green",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005230.png"
+  },
+  {
+    "id": "clevr_104441",
+    "question": "Is the number of small cyan objects that are right of the cyan matte object greater than the number of big yellow shiny things in front of the tiny blue rubber block?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010445.png"
+  },
+  {
+    "id": "clevr_067427",
+    "question": "What size is the purple rubber thing that is behind the yellow cylinder and in front of the small purple matte block?",
+    "answer": "small",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006743.png"
+  },
+  {
+    "id": "clevr_145573",
+    "question": "The tiny rubber thing that is to the right of the tiny ball to the right of the gray cube in front of the big sphere is what shape?",
+    "answer": "cylinder",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014558.png"
+  },
+  {
+    "id": "clevr_106456",
+    "question": "Is the material of the big object behind the large blue object the same as the tiny cylinder behind the large cylinder?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010646.png"
+  },
+  {
+    "id": "clevr_040885",
+    "question": "Is the material of the yellow thing the same as the tiny thing that is in front of the small purple thing?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004088.png"
+  },
+  {
+    "id": "clevr_053565",
+    "question": "There is a tiny block behind the brown shiny object; what is it made of?",
+    "answer": "rubber",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005356.png"
+  },
+  {
+    "id": "clevr_124768",
+    "question": "The small shiny object that is to the left of the red rubber object right of the large red rubber object that is behind the blue matte object is what shape?",
+    "answer": "cylinder",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012477.png"
+  },
+  {
+    "id": "clevr_053098",
+    "question": "Is the number of small red cylinders in front of the large cylinder greater than the number of small red things that are in front of the large matte sphere?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005309.png"
+  },
+  {
+    "id": "clevr_138175",
+    "question": "Are the cube in front of the large yellow block and the big thing that is behind the brown thing made of the same material?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013818.png"
+  },
+  {
+    "id": "clevr_101576",
+    "question": "What is the color of the matte thing that is behind the yellow matte thing?",
+    "answer": "brown",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010158.png"
+  },
+  {
+    "id": "clevr_127234",
+    "question": "Do the big shiny thing that is in front of the green thing and the tiny green matte thing have the same shape?",
+    "answer": "no",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012724.png"
+  },
+  {
+    "id": "clevr_102601",
+    "question": "There is a thing that is both in front of the green cylinder and on the left side of the small red object; what is its size?",
+    "answer": "large",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010261.png"
+  },
+  {
+    "id": "clevr_148268",
+    "question": "There is a cylinder behind the green cylinder; is its color the same as the metal object that is to the left of the big yellow cylinder?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014827.png"
+  },
+  {
+    "id": "clevr_125865",
+    "question": "There is a big shiny object that is behind the tiny thing that is to the left of the brown matte cylinder; what is its shape?",
+    "answer": "cube",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012587.png"
+  },
+  {
+    "id": "clevr_008057",
+    "question": "Are there any blue spheres that are in front of the metal sphere behind the matte ball?",
+    "answer": "yes",
+    "category": "depth",
+    "source": "clevr",
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000805.png"
+  },
+  {
+    "id": "fp_006890",
+    "question": "What is the material of the large gray sphere?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "color": "gray",
+      "shape": "sphere"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006890.png"
+  },
+  {
+    "id": "fp_012141",
+    "question": "What material is the small purple sphere?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "purple",
+      "shape": "sphere"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012141.png"
+  },
+  {
+    "id": "fp_000335",
+    "question": "What material is the large yellow cylinder?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "color": "yellow",
+      "shape": "cylinder"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_000335.png"
+  },
+  {
+    "id": "fp_006832",
+    "question": "What color is the large rubber cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "material": "rubber",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006832.png"
+  },
+  {
+    "id": "fp_002164",
+    "question": "What shape is the large red metal object?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "color": "red",
+      "material": "metal"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002164.png"
+  },
+  {
+    "id": "fp_014106",
+    "question": "What is the size of the blue rubber sphere?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "blue",
+      "material": "rubber",
+      "shape": "sphere"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_014106.png"
+  },
+  {
+    "id": "fp_007820",
+    "question": "What color is the small rubber cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "material": "rubber",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007820.png"
+  },
+  {
+    "id": "fp_012470",
+    "question": "What color is the large metal sphere?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "material": "metal",
+      "shape": "sphere"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012470.png"
+  },
+  {
+    "id": "fp_013164",
+    "question": "What is the shape of the small green metal object?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "green",
+      "material": "metal"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013164.png"
+  },
+  {
+    "id": "fp_005041",
+    "question": "What is the shape of the small red rubber object?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "red",
+      "material": "rubber"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005041.png"
+  },
+  {
+    "id": "fp_012163",
+    "question": "What size is the yellow rubber cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "yellow",
+      "material": "rubber",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012163.png"
+  },
+  {
+    "id": "fp_013340",
+    "question": "What is the material of the small blue cylinder?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "blue",
+      "shape": "cylinder"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013340.png"
+  },
+  {
+    "id": "fp_011527",
+    "question": "What is the shape of the large brown rubber object?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "color": "brown",
+      "material": "rubber"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011527.png"
+  },
+  {
+    "id": "fp_003639",
+    "question": "What is the color of the large rubber cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "material": "rubber",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003639.png"
+  },
+  {
+    "id": "fp_007766",
+    "question": "What is the color of the large rubber sphere?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "material": "rubber",
+      "shape": "sphere"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007766.png"
+  },
+  {
+    "id": "fp_004730",
+    "question": "What material is the large purple cylinder?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "color": "purple",
+      "shape": "cylinder"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_004730.png"
+  },
+  {
+    "id": "fp_012338",
+    "question": "What color is the large rubber cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "material": "rubber",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_012338.png"
+  },
+  {
+    "id": "fp_007209",
+    "question": "What size is the red metal cylinder?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "red",
+      "material": "metal",
+      "shape": "cylinder"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007209.png"
+  },
+  {
+    "id": "fp_011064",
+    "question": "What size is the blue metal cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "blue",
+      "material": "metal",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_011064.png"
+  },
+  {
+    "id": "fp_007742",
+    "question": "What is the size of the blue rubber cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "blue",
+      "material": "rubber",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_007742.png"
+  },
+  {
+    "id": "fp_010199",
+    "question": "What material is the small blue sphere?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "blue",
+      "shape": "sphere"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_010199.png"
+  },
+  {
+    "id": "fp_008750",
+    "question": "What is the shape of the large yellow rubber object?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "color": "yellow",
+      "material": "rubber"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008750.png"
+  },
+  {
+    "id": "fp_005993",
+    "question": "What is the size of the cyan rubber cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "cyan",
+      "material": "rubber",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_005993.png"
+  },
+  {
+    "id": "fp_002686",
+    "question": "What size is the red metal cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "red",
+      "material": "metal",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_002686.png"
+  },
+  {
+    "id": "fp_013760",
+    "question": "What size is the green rubber cylinder?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "green",
+      "material": "rubber",
+      "shape": "cylinder"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_013760.png"
+  },
+  {
+    "id": "fp_003654",
+    "question": "What material is the small blue cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "blue",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_003654.png"
+  },
+  {
+    "id": "fp_006139",
+    "question": "What is the size of the purple rubber sphere?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "color": "purple",
+      "material": "rubber",
+      "shape": "sphere"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006139.png"
+  },
+  {
+    "id": "fp_009304",
+    "question": "What is the material of the large green cube?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "large",
+      "color": "green",
+      "shape": "cube"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_009304.png"
+  },
+  {
+    "id": "fp_008503",
+    "question": "What shape is the small blue rubber object?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "blue",
+      "material": "rubber"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_008503.png"
+  },
+  {
+    "id": "fp_006961",
+    "question": "What is the shape of the small brown rubber object?",
+    "answer": "no such object",
+    "category": "hallucination",
+    "source": "false_premise",
+    "absent_object": {
+      "size": "small",
+      "color": "brown",
+      "material": "rubber"
+    },
+    "image_path": "data/CLEVR_v1.0/images/val/CLEVR_val_006961.png"
+  }
+]

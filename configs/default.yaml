@@ -1,0 +1,46 @@
+# Settings shared by ALL configurations (A-E). Only the control flow differs between them.
+seed: 42
+device: auto            # auto = the GPU with the most free memory; or cuda:0, cuda:1, cpu
+
+vlm:
+  backend: qwen         # only "qwen" is implemented; see vra/vlm/base.py to add another
+  model: Qwen/Qwen2.5-VL-7B-Instruct
+  dtype: bfloat16
+  max_new_tokens: 256
+
+detection:
+  model: IDEA-Research/grounding-dino-tiny
+  box_threshold: 0.35
+  text_threshold: 0.25
+  nms_iou: 0.5
+  max_box_area: 0.8     # drop boxes covering more than this fraction of the image
+  # Grounding DINO ignores most attribute words, so its boxes are only candidates: the VLM confirms
+  # each one (see vra/tools/detect.py). false = the raw detector, as in the first experiment run.
+  verify_with_vlm: true
+  candidate_query: object   # generic query whose boxes are added to the candidates
+
+depth:
+  model: depth-anything/Depth-Anything-V2-Small-hf
+  save_map: false       # true = also write the depth map to a PNG (the demo needs it)
+
+crop:
+  padding: 10           # pixels added on each side
+  min_side: 224         # small crops are enlarged to this size for the VLM
+
+agent:
+  max_iter: 5           # planner steps per question, revisions included
+
+verifier:
+  # Rule-based checks of configs D and E, in this order. Remove one to switch it off (for example
+  # "count", if you find that wrong detector counts reject correct answers). [] = VLM check only.
+  rules: [count, missing_object, relation]
+
+# Added to the answer rules of every configuration. CLEVR answers come from a closed list; with
+# this hint we measure reasoning, not word choice ("plastic" vs "rubber"). The demo removes it.
+vocabulary_hint: >-
+  Use these words where they apply. Colors: gray, red, blue, green, brown, purple, cyan, yellow.
+  Sizes: small, large. Materials: rubber (matte), metal (shiny). Shapes: cube, sphere, cylinder.
+
+fixed_pipeline:
+  max_objects: 8        # highest-scoring objects passed to depth
+  max_pairs: 6          # object pairs passed to spatial

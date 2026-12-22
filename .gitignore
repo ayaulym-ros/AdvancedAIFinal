@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/CLEVR_v1.0/
+results/
+*.log
+.gradio/
